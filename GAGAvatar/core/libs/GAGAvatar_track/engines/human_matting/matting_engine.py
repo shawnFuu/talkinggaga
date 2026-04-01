@@ -5,7 +5,7 @@ import warnings
 import torchvision
 import importlib
 
-stylematte_spec = importlib.util.spec_from_file_location("StyleMatte", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/human_matting/stylematte.py")
+stylematte_spec = importlib.util.spec_from_file_location("StyleMatte", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/human_matting/stylematte.py")
 stylematte = importlib.util.module_from_spec(stylematte_spec)
 stylematte_spec.loader.exec_module(stylematte)
 StyleMatte = stylematte.StyleMatte

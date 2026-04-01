@@ -89,11 +89,25 @@ class DiffTalkingHead(nn.Module):
                 from .hubert import HubertModel
             except ImportError:
                 import importlib.util
-                spec = importlib.util.spec_from_file_location("HubertModel", "/home/fuxiaowen/3DGS/DiffPoseTalk/models/hubert.py")
+                spec = importlib.util.spec_from_file_location("HubertModel", "/data/fuxiaowen/talkinggaga/DiffPoseTalk/models/hubert.py")
                 hubert_module = importlib.util.module_from_spec(spec)
                 spec.loader.exec_module(hubert_module)
                 HubertModel = hubert_module.HubertModel
-            self.audio_encoder = HubertModel.from_pretrained('facebook/hubert-base-ls960')
+            
+            # Try to use local cache first, set offline mode
+            import os
+            os.environ['HF_HUB_OFFLINE'] = '1'
+            os.environ['TRANSFORMERS_OFFLINE'] = '1'
+            
+            try:
+                self.audio_encoder = HubertModel.from_pretrained('facebook/hubert-base-ls960', local_files_only=True)
+            except Exception as e:
+                print(f"Warning: Could not load from local cache: {e}")
+                print("Attempting to download from HuggingFace...")
+                os.environ.pop('HF_HUB_OFFLINE', None)
+                os.environ.pop('TRANSFORMERS_OFFLINE', None)
+                self.audio_encoder = HubertModel.from_pretrained('/data/fuxiaowen/talkinggaga_asset/DiffPoseTalk/hubert-model', local_files_only=True)
+            
             self.audio_encoder.feature_extractor._freeze_parameters()
 
             frozen_layers = [0, 1]

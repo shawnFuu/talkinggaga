@@ -9,7 +9,7 @@ def main():
     driver_path = "/data/fuxiaowen/talkinggaga/GAGAvatar/demos/drivers/obama"
     resume_path = "/data/fuxiaowen/talkinggaga/GAGAvatar/assets/GAGAvatar.pt"
     force_retrack = False
-    audio_path = "/data/fuxiaowen/talkinggaga/DiffPoseTalk/demo/input/audio/cxk.mp3"
+    audio_path = "/data/fuxiaowen/talkinggaga/DiffPoseTalk/demo/input/audio/to_be_or.wav"
     coef_path = "/data/fuxiaowen/talkinggaga/DiffPoseTalk/demo/input/coef/Obama.npy"
     style_path = "/data/fuxiaowen/talkinggaga/DiffPoseTalk/demo/input/style/head-L4H4-T0.1-BS32/iter_0026000/TH217.npy"
     output_path = "/data/fuxiaowen/talkinggaga/GAGAvatar/outputs/TH217-FAST-TH217.mp4"
@@ -27,7 +27,7 @@ def main():
     ]
     
     # command = [
-    #     "python", "/home/fuxiaowen/3DGS/GAGAvatar/inference.py",
+    #     "python", "/data/fuxiaowen/talkinggaga/GAGAvatar/inference.py",
     #     "--image_path", image_path,
     #     # "--audio_path", audio_path,
     #     "--driver_path", driver_path,

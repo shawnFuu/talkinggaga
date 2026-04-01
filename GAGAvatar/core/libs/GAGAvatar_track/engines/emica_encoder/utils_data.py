@@ -5,8 +5,8 @@ import torch
 import numpy as np
 import torchvision
 
-from .utils_fan_detector import FANDetector
-from .utils_insight_detector import InsightDetector
+import sys; sys.path.insert(0, "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/emica_encoder"); from utils_fan_detector import FANDetector
+from utils_insight_detector import InsightDetector
 
 class ImageEngine:
     def __init__(self, device='cuda'):

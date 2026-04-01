@@ -13,7 +13,7 @@ import torch.nn as nn
 
 import importlib.util
 
-spec = importlib.util.spec_from_file_location("lbs", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/lbs.py")
+spec = importlib.util.spec_from_file_location("lbs", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/lbs.py")
 lbs_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lbs_module)
 

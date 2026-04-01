@@ -11,16 +11,21 @@ import numpy as np
 import torchvision
 from tqdm.rich import tqdm
 
-import importlib
+# Add paths to sys.path for proper imports
+sys.path.insert(0, '/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines')
+sys.path.insert(0, '/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/emica_encoder')
+sys.path.insert(0, '/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector')
+sys.path.insert(0, '/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model')
+sys.path.insert(0, '/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/human_matting')
 
-LMDBEngine = importlib.util.spec_from_file_location("LMDBEngine", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/utils_lmdb.py").loader.load_module().LMDBEngine
-OptimEngine = importlib.util.spec_from_file_location("OptimEngine", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/engine_optim.py").loader.load_module().OptimEngine
-VGGHeadDetector = importlib.util.spec_from_file_location("VGGHeadDetector", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/VGGDetector.py").loader.load_module().VGGHeadDetector
-FLAMEModel = importlib.util.spec_from_file_location("FLAMEModel", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/FLAME.py").loader.load_module().FLAMEModel
-RenderMesh = importlib.util.spec_from_file_location("RenderMesh", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/renderer_utils.py").loader.load_module().RenderMesh
-ImageEngine = importlib.util.spec_from_file_location("ImageEngine", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/emica_encoder/utils_data.py").loader.load_module().ImageEngine
-EmicaEncoder = importlib.util.spec_from_file_location("EmicaEncoder", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/emica_encoder/EmicaEncoder.py").loader.load_module().EmicaEncoder
-HumanMattingEngine = importlib.util.spec_from_file_location("HumanMattingEngine", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/human_matting/matting_engine.py").loader.load_module().StyleMatteEngine
+from utils_lmdb import LMDBEngine
+from engine_optim import OptimEngine
+from vgghead_detector.VGGDetector import VGGHeadDetector
+from flame_model.FLAME import FLAMEModel
+from flame_model.renderer_utils import RenderMesh
+from emica_encoder.utils_data import ImageEngine
+from emica_encoder.EmicaEncoder import EmicaEncoder
+from human_matting.matting_engine import StyleMatteEngine as HumanMattingEngine
 
 class CoreEngine:
     def __init__(self, focal_length, device='cuda'):

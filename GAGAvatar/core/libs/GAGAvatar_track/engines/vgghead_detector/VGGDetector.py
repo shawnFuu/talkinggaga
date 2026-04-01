@@ -9,12 +9,12 @@ import torchvision
 
 import importlib
 
-utils_vgghead_spec = importlib.util.spec_from_file_location("utils_vgghead", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/utils_vgghead.py")
+utils_vgghead_spec = importlib.util.spec_from_file_location("utils_vgghead", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/utils_vgghead.py")
 utils_vgghead = importlib.util.module_from_spec(utils_vgghead_spec)
 utils_vgghead_spec.loader.exec_module(utils_vgghead)
 nms = utils_vgghead.nms
 
-utils_lmks_detector_spec = importlib.util.spec_from_file_location("utils_lmks_detector", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/utils_lmks_detector.py")
+utils_lmks_detector_spec = importlib.util.spec_from_file_location("utils_lmks_detector", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/utils_lmks_detector.py")
 utils_lmks_detector = importlib.util.module_from_spec(utils_lmks_detector_spec)
 utils_lmks_detector_spec.loader.exec_module(utils_lmks_detector)
 LmksDetector = utils_lmks_detector.LmksDetector

@@ -11,6 +11,7 @@ import numpy as np
 import torchvision
 from tqdm import tqdm
 import sys
+import cv2
 
 from predict_from_audio import predict_from_audio
 from core.data.loader_track import DriverData, DriverData_audio
@@ -148,17 +149,23 @@ def inference_audio(image_path, audio_path, coef_path, style_path, output_path, 
             visulize_rgbs = torchvision.utils.make_grid([gt_rgb_resized, pred_sr_rgb[0]], nrow=4, padding=0)
             # 保存到save_dir
             images.append(visulize_rgbs.cpu())
-        dump_dir = "/data/fuxiaowen/gaga/render_results/GAGAvatar"
+        dump_dir = "/data/fuxiaowen/talkinggaga/output"
         os.makedirs(dump_dir, exist_ok=True)
         audio_name = os.path.splitext(os.path.basename(audio_path))[0]
         dump_path = os.path.join(dump_dir, f'{feature_name}_{audio_name}_{rep_idx}.mp4')
         merged_images = torch.stack(images)
         feature_images = torch.stack([feature_data['image']]*merged_images.shape[0])
         merged_images = torch.cat([feature_images, merged_images], dim=-1)
-        merged_images = (merged_images * 255.0).to(torch.uint8).permute(0, 2, 3, 1)
+        merged_images = (merged_images * 255.0).to(torch.uint8).permute(0, 2, 3, 1).cpu().numpy()
         # 先生成无音频的视频
         video_no_audio = os.path.join(dump_dir, f'{feature_name}_{audio_name}_no_audio_{rep_idx}.mp4')
-        torchvision.io.write_video(video_no_audio, merged_images, fps=25.0)
+        # 使用 opencv 保存视频
+        height, width = merged_images.shape[1:3]
+        fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+        out = cv2.VideoWriter(video_no_audio, fourcc, 25, (width, height))
+        for frame in merged_images:
+            out.write(cv2.cvtColor(frame, cv2.COLOR_RGB2BGR))
+        out.release()
         # 添加音频并生成最终视频
         add_audio_to_video(audio_path, video_no_audio, dump_path)
     print(f'Finish inference: {dump_path}.')

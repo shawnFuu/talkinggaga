@@ -1,5 +1,10 @@
 import importlib.util
 import argparse
+import sys
+import os
+
+# Add DiffPoseTalk to Python path
+sys.path.insert(0, '/data/fuxiaowen/talkinggaga/DiffPoseTalk')
 
 def import_module_from_path(module_name, file_path):
     spec = importlib.util.spec_from_file_location(module_name, file_path)
@@ -17,7 +22,7 @@ def get_parser():
     parser = argparse.ArgumentParser(description='DiffTalkingHead: Speech-Driven 3D Facial Animation using diffusion model')
     parser.add_argument('--exp_name', type=str, default='HDTF_TFHP', help='experiment name')
     parser.add_argument('--iter', type=int, default=1000000, help='number of iterations')
-    parser.add_argument('--coef_stats', type=str, default='/home/fuxiaowen/3DGS/DiffPoseTalk/datasets/HDTF_TFHP/lmdb/stats_train.npz',
+    parser.add_argument('--coef_stats', type=str, default='/data/fuxiaowen/talkinggaga/DiffPoseTalk/datasets/HDTF_TFHP/lmdb/stats_train.npz',
                         help='path to the coefficient statistics')
 
     # Inference

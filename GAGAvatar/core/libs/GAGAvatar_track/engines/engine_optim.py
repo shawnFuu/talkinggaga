@@ -10,9 +10,9 @@ from pytorch3d.transforms import matrix_to_rotation_6d, rotation_6d_to_matrix
 
 import importlib
 
-FLAMEModel = importlib.util.spec_from_file_location("FLAMEModel", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/FLAME.py").loader.load_module().FLAMEModel
-RenderMesh = importlib.util.spec_from_file_location("RenderMesh", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/renderer_utils.py").loader.load_module().RenderMesh
-reproject_vertices = importlib.util.spec_from_file_location("reproject_vertices", "/home/fuxiaowen/3DGS/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/utils_vgghead.py").loader.load_module().reproject_vertices
+FLAMEModel = importlib.util.spec_from_file_location("FLAMEModel", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/FLAME.py").loader.load_module().FLAMEModel
+RenderMesh = importlib.util.spec_from_file_location("RenderMesh", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/flame_model/renderer_utils.py").loader.load_module().RenderMesh
+reproject_vertices = importlib.util.spec_from_file_location("reproject_vertices", "/data/fuxiaowen/talkinggaga/GAGAvatar/core/libs/GAGAvatar_track/engines/vgghead_detector/utils_vgghead.py").loader.load_module().reproject_vertices
 
 class OptimEngine:
     def __init__(self, calibration_results, device='cuda'):
