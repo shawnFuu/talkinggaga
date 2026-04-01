@@ -1,6 +1,10 @@
 先按照environment.yml安装conda环境
 ```
 conda env create -f /data/fuxiaowen/talkinggaga/environment.yml
+
+micromamba activate talkinggaga
+
+python test.py
 ```
 talkinggaga/GAGAvatar/diff-gaussian-rasterization需要按GAGAvatar指引安装
 
